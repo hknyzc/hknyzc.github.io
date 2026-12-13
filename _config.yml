@@ -20,8 +20,9 @@ resume: true
 resume-local: true
 resume-url: assets/resume/Hakan_YAZICI_resume.pdf
 
-url: https://hknyzc.github.io
-# your url: https://USERNAME.github.io
+url: https://hakanyazici.net
+baseurl: ""
+# custom domain (see CNAME); also served at https://hknyzc.github.io
 
 permalink: /:title/
 
@@ -103,6 +104,7 @@ plugins:
   - jekyll-feed
   - jemoji
   - jekyll-paginate-v2
+  - jekyll-sitemap
 
 compress_html:
   ignore:
@@ -115,6 +117,7 @@ exclude:
     "README.md",
     "Gemfile",
     "Gemfile.lock",
-    "FAQ.md",
     "vendor",
+    "Rakefile",
+    "docker-compose.yml",
   ]
