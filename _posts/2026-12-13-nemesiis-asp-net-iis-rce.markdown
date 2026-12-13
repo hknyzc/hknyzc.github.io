@@ -13,6 +13,14 @@ author: hakanyazici
 description: ASP.NET ve IIS'teki kimlik doğrulamasız RCE açığı NemesIIS'in kök nedeni, sahadaki sömürü zinciri, tespit yöntemleri ve yamadan sonra bile yapılması gerekenler.
 ---
 
+> **TL;DR**
+>
+> - **Ne:** CVE-2026-142748 (NemesIIS), ASP.NET/IIS'te tek HTTP isteğiyle, kimlik doğrulamasız kod çalıştırma. CVSS 9.8, varsayılan kurulumda sömürülebiliyor.
+> - **Neden:** ASP.NET, sayfa yolunu çalışma zamanında ürettiği VB.NET koduna kaçış uygulamadan yazıyor. Kıvrık tırnak ve U+2028 satır ayırıcısıyla saldırganın kodu IIS'in derleyicisinde derlenip çalışıyor.
+> - **Durum:** 8 Aralık'ta yamalandı, aynı gece sömürülmeye başlandı, CISA KEV'de. Binlerce sunucuda sömürü, bazılarında fidye yazılımı görüldü.
+> - **Kimler:** .NET Framework 3.5 ve 4.6.2–4.8.1 üzerindeki ASP.NET, Exchange ve SharePoint. Windows Server 2012/2012 R2 için yama yok. ASP.NET Core etkilenmiyor.
+> - **Yapılacaklar:** 8 Aralık .NET ve 10 Aralık Windows güncellemelerini kurup sunucuyu yeniden başlatın. Yama öncesi açıkta kalan sunucularda machine key'leri ve sırları değiştirin, `w3wp.exe` → `vbc.exe` → `cmd`/PowerShell zincirini arayın.
+
 8 Aralık 2026'da Microsoft, .NET Framework için kritik bir güvenlik güncellemesi yayınladı. Aynı gece ilk sömürü denemeleri başladı, ertesi gün CISA açığı Bilinen Sömürülen Açıklar (KEV) kataloğuna ekledi. CVE-2026-142748, keşfeden ekibin verdiği adla **NemesIIS**, tek bir HTTP isteğiyle, kimlik doğrulama ve kullanıcı etkileşimi olmadan kod çalıştırmaya izin veriyor. CVSS 3.1 puanı 9.8, vektörü `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`.
 
 Bu yazıda açığın teknik mekanizmasını, sahada gözlenen saldırı zincirini, tespit için bakılacak yerleri ve yamadan sonra bile yapılması gereken işleri ele alacağım.
